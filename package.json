@@ -1,0 +1,11 @@
+{
+  "name": "sumi-black-screen",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/blackout.test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1",
+    "pngjs": "7.0.0"
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6e6df">
+  <meta name="description" content="One button for a completely black screen. Click, tap, or press any key to come back to Sumi’s windowsill.">
+  <title>Black Screen · Sumi’s night room</title>
+  <link rel="icon" href="sumi.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="room.css">
+  <script src="blackout.js" defer></script>
+</head>
+<body>
+  <main class="desk" id="room" aria-labelledby="title">
+    <div class="letterhead" aria-hidden="true">
+      <img src="sumi.svg" width="24" height="24" alt="">
+      <span>sumi’s home page</span><i></i><span lang="ja">夜の部屋</span>
+    </div>
+    <div class="paper">
+      <div class="binding" aria-hidden="true"></div>
+      <div class="spread">
+        <figure>
+          <div class="photograph">
+            <img src="windowsill.svg" width="288" height="200" alt="Sumi, a little black cat, curled up on a quilt beneath a crescent moon.">
+          </div>
+          <figcaption><span lang="ja">窓辺のすみ</span><span class="caption-dot" aria-hidden="true">·</span>Sumi at the window</figcaption>
+        </figure>
+        <div class="message">
+          <p class="greeting" lang="ja">おやすみなさい<span aria-hidden="true">。 </span></p>
+          <h1 id="title">Lights out<span>.</span></h1>
+          <p class="description">One click for a completely black screen. Sumi will keep your spot.</p>
+          <button type="button" id="blackButton" aria-describedby="return-hint">
+            <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" shape-rendering="crispEdges"><path fill="#ffe09d" d="M7 1h3v2H7v2H5v5h2v2h5v-2h2V8h1v4h-2v2h-3v1H6v-1H3v-2H1V6h1V4h2V2h3z"/><path fill="#fff6d9" d="M12 2h1v2h2v1h-2v2h-1V5h-2V4h2z"/></svg>
+            Make screen black
+          </button>
+        </div>
+      </div>
+      <footer class="hem">
+        <div class="club-stamp" aria-hidden="true"><span class="stitched-heart"></span> NIGHT CLUB</div>
+        <p id="return-hint">Click, tap, or press any key to return.</p>
+      </footer>
+    </div>
+    <div class="endmark" aria-hidden="true"><i></i><span class="stitched-heart"></span><i></i></div>
+  </main>
+  <button id="blackout" type="button" aria-label="Black screen active. Click, tap, or press any key to return." hidden></button>
+</body>
+</html>
