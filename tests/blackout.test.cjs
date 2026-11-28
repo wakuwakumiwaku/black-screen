@@ -52,6 +52,26 @@ test('the artwork loads and the single action fits narrow and wide screens', asy
   }
 });
 
+test('the landing page stays dark in either system theme, including after a blackout', async t => {
+  const page = await open(t);
+  const tint = page.locator('meta[name="theme-color"]');
+  const idleTint = await tint.getAttribute('content');
+  for (const colorScheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme });
+    assert.equal(await page.locator('html').evaluate(el => getComputedStyle(el).colorScheme), 'dark');
+    const surfaces = await page.locator('html, body, .paper').evaluateAll(els => els.map(el => getComputedStyle(el).backgroundColor));
+    for (const color of surfaces) {
+      const rgb = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(color);
+      assert.ok(rgb && rgb.slice(1).every(channel => Number(channel) < 96), `Expected dark stationery, got ${color}`);
+    }
+  }
+  await page.locator('#blackButton').click();
+  assert.equal(await tint.getAttribute('content'), '#000000');
+  await page.keyboard.press('Escape');
+  await returned(page);
+  assert.equal(await tint.getAttribute('content'), idleTint);
+});
+
 test('real browser fullscreen is pure black edge to edge; clicking returns focus', async t => {
   const page = await open(t);
   await page.locator('#blackButton').click();
