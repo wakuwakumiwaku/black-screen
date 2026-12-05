@@ -1,0 +1,18 @@
+{
+  "name": "Black Screen — wakuwakumiwaku",
+  "short_name": "Black Screen",
+  "description": "One click for a completely black fullscreen display with hidden cursor and wake lock.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#191724",
+  "icons": [
+    {
+      "src": "sumi.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
