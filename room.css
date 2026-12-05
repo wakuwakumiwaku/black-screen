@@ -8,8 +8,8 @@
   --berry: #79405b;
   --thread: #846a80;
   --mono: "Courier New", ui-monospace, monospace;
-  --jp: "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
-  font: 100%/1.5 Verdana, var(--jp);
+  --sa: "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", "Devanagari Sangam MN", sans-serif;
+  font: 100%/1.5 Verdana, var(--sa);
   color: var(--ink);
   background-color: var(--cloth);
 }
@@ -42,7 +42,7 @@ body {
 }
 .letterhead img { flex: none; image-rendering: pixelated; filter: drop-shadow(1px 1px 0 #b38fa5); }
 .letterhead i { flex: 1; min-width: 12px; border-top: 1px dashed var(--thread); }
-.letterhead [lang="ja"] { flex: none; white-space: nowrap; font: 600 clamp(.65rem, 3vw, .76rem)/1.4 var(--jp); letter-spacing: .17em; }
+.letterhead [lang="sa"] { flex: none; white-space: nowrap; font: 600 clamp(.78rem, 3.4vw, .9rem)/1.4 var(--sa); }
 
 .paper {
   position: relative;
@@ -94,10 +94,10 @@ figcaption {
   color: var(--pencil);
   font: .68rem/1.5 var(--mono);
 }
-figcaption [lang="ja"] { font-family: var(--jp); letter-spacing: .1em; }
+figcaption [lang="sa"] { font-family: var(--sa); font-size: .82rem; }
 .caption-dot { color: var(--rose); }
 .message { min-width: 0; padding-bottom: 10px; }
-.greeting { margin: 0 0 2px 3px; color: var(--rose); font: 600 .84rem/1.6 var(--jp); letter-spacing: .21em; }
+.greeting { margin: 0 0 2px 3px; color: var(--rose); font: 600 1.02rem/1.6 var(--sa); }
 h1 { margin: 0; font: italic 500 clamp(3.4rem, 6.3vw, 4.55rem)/1.04 Georgia, "Times New Roman", serif; letter-spacing: -.067em; }
 h1 span { color: var(--rose); }
 .description { max-width: 28ch; margin: 12px 0 22px; color: #e1ced8; font-size: .93rem; line-height: 1.65; }
