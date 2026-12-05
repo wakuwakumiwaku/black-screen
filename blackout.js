@@ -5,7 +5,7 @@
   const button = document.getElementById('blackButton');
   const cover = document.getElementById('blackout');
   const theme = document.querySelector('meta[name="theme-color"]');
-  const paperColor = theme.content;
+  const paperColor = theme?.content ?? '';
   const fullscreen = () => document.fullscreenElement || document.webkitFullscreenElement;
   let active = null;
   let returningFocus = false;
@@ -26,14 +26,14 @@
     } catch { /* The browser may have already left fullscreen. */ }
   }
 
-  async function fillDisplay(visit) {
+  async function fillDisplay() {
     try {
       // Ask directly in the click handler, before user activation expires.
       if (!fullscreen()) {
         if (cover.requestFullscreen) await cover.requestFullscreen({ navigationUI: 'hide' });
         else cover.webkitRequestFullscreen?.();
       }
-      if (active === visit && fullscreen() === cover) visit.wasFullscreen = true;
+      if (active && fullscreen() === cover) active.wasFullscreen = true;
       else if (!active) exitOwnFullscreen();
     } catch { /* The tab is already black even if fullscreen is denied. */ }
   }
@@ -59,11 +59,11 @@
     returningFocus = false;
     active = { wasFullscreen: false, lock: null, pending: false };
     document.documentElement.setAttribute('data-blackout', '');
-    theme.content = '#000000';
+    if (theme) theme.content = '#000000';
     room.hidden = true;
     cover.hidden = false;
     cover.focus({ preventScroll: true });
-    fillDisplay(active);
+    fillDisplay();
     keepAwake(active);
   }
 
@@ -76,7 +76,7 @@
     cover.hidden = true;
     room.hidden = false;
     document.documentElement.removeAttribute('data-blackout');
-    theme.content = paperColor;
+    if (theme) theme.content = paperColor;
     release(visit.lock);
     exited.then(focusAfterReturn);
   }
@@ -91,6 +91,18 @@
 
   button.addEventListener('click', enter);
   cover.addEventListener('click', leave); // A tap produces one click, not two exit events.
+  cover.addEventListener('mousedown', (event) => {
+    if (event.button === 1) event.preventDefault();
+  });
+  cover.addEventListener('auxclick', (event) => {
+    if (event.button !== 1) return;
+    event.preventDefault();
+    leave();
+  });
+  cover.addEventListener('contextmenu', (event) => {
+    event.preventDefault();
+    leave();
+  });
   document.addEventListener('keydown', (event) => {
     if (event.repeat && (event.key === 'Enter' || event.key === ' ') && (active || event.target === button)) {
       event.preventDefault();

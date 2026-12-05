@@ -1,5 +1,5 @@
 {
-  "name": "sumi-black-screen",
+  "name": "black-screen",
   "private": true,
   "scripts": {
     "test": "node --test tests/blackout.test.cjs"

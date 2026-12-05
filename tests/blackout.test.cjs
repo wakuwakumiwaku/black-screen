@@ -42,10 +42,14 @@ async function returned(page) {
 
 test('the artwork loads and the single action fits narrow and wide screens', async t => {
   const page = await open(t);
+  assert.match(await page.title(), /wakuwakumiwaku/);
+  assert.match(await page.locator('.letterhead').textContent(), /wakuwakumiwaku’s home page/);
   for (const width of [320, 390, 671, 673, 1024, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     assert.equal(await page.evaluate(() => [...document.images].every(img => img.complete && img.naturalWidth > 0)), true);
+    const letterhead = await page.locator('.letterhead').boundingBox();
+    assert.ok(letterhead.height <= 32, `Expected single-line letterhead at ${width}px, got ${letterhead.height}px`);
     assert.equal(await page.getByRole('button').count(), 1);
     const rect = await page.getByRole('button', { name: 'Make screen black' }).boundingBox();
     assert.ok(rect.x >= 0 && rect.x + rect.width <= width && rect.height >= 44);
@@ -79,6 +83,16 @@ test('real browser fullscreen is pure black edge to edge; clicking returns focus
   await blackPixels(page);
   await page.mouse.click(1, 1);
   await returned(page);
+});
+
+test('right-clicking or middle-clicking the blackout also returns cleanly', async t => {
+  const page = await open(t);
+  for (const button of ['right', 'middle']) {
+    await page.locator('#blackButton').click();
+    await page.waitForFunction(() => document.fullscreenElement?.id === 'blackout');
+    await page.mouse.click(10, 10, { button });
+    await returned(page);
+  }
 });
 
 test('keyboard entry and exit work repeatedly without reopening on keyup', async t => {

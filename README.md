@@ -1,4 +1,4 @@
-# Black Screen — Sumi’s night room
+# Black Screen — wakuwakumiwaku’s night room
 
 [Turn out the lights](https://wakuwakumiwaku.github.io/black-screen/)
 

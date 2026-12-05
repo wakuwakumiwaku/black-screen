@@ -8,7 +8,8 @@
   --berry: #79405b;
   --thread: #846a80;
   --mono: "Courier New", ui-monospace, monospace;
-  font: 100%/1.5 Verdana, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  --jp: "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  font: 100%/1.5 Verdana, var(--jp);
   color: var(--ink);
   background-color: var(--cloth);
 }
@@ -34,14 +35,14 @@ body {
 .letterhead {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: clamp(6px, 2vw, 9px);
   color: #ddc8d4;
   margin: 0 3px 8px;
-  font: bold .79rem/1.3 var(--mono);
+  font: bold clamp(.65rem, 3.1vw, .79rem)/1.3 var(--mono);
 }
-.letterhead img { image-rendering: pixelated; filter: drop-shadow(1px 1px 0 #b38fa5); }
-.letterhead i { flex: 1; border-top: 1px dashed var(--thread); }
-.letterhead [lang="ja"] { font: 600 .76rem/1.4 Meiryo, sans-serif; letter-spacing: .17em; }
+.letterhead img { flex: none; image-rendering: pixelated; filter: drop-shadow(1px 1px 0 #b38fa5); }
+.letterhead i { flex: 1; min-width: 12px; border-top: 1px dashed var(--thread); }
+.letterhead [lang="ja"] { flex: none; white-space: nowrap; font: 600 clamp(.65rem, 3vw, .76rem)/1.4 var(--jp); letter-spacing: .17em; }
 
 .paper {
   position: relative;
@@ -93,10 +94,10 @@ figcaption {
   color: var(--pencil);
   font: .68rem/1.5 var(--mono);
 }
-figcaption [lang="ja"] { font-family: Meiryo, sans-serif; letter-spacing: .1em; }
+figcaption [lang="ja"] { font-family: var(--jp); letter-spacing: .1em; }
 .caption-dot { color: var(--rose); }
 .message { min-width: 0; padding-bottom: 10px; }
-.greeting { margin: 0 0 2px 3px; color: var(--rose); font: 600 .84rem/1.6 Meiryo, sans-serif; letter-spacing: .21em; }
+.greeting { margin: 0 0 2px 3px; color: var(--rose); font: 600 .84rem/1.6 var(--jp); letter-spacing: .21em; }
 h1 { margin: 0; font: italic 500 clamp(3.4rem, 6.3vw, 4.55rem)/1.04 Georgia, "Times New Roman", serif; letter-spacing: -.067em; }
 h1 span { color: var(--rose); }
 .description { max-width: 28ch; margin: 12px 0 22px; color: #e1ced8; font-size: .93rem; line-height: 1.65; }
@@ -186,6 +187,8 @@ html[data-blackout], html[data-blackout] body {
   cursor: none; outline: none; box-shadow: none;
   forced-color-adjust: none;
   -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
   touch-action: manipulation;
 }
 #blackout::backdrop { background: #000; }
