@@ -15,6 +15,13 @@ The page asks for browser fullscreen on the current display. If that is unavaila
 - **Screen cleaning & inspection**: spot dust, smudges, backlight bleed, or bright/stuck pixels on a uniform pure black background.
 - **Offline utility**: zero runtime dependencies, external fonts, analytics, or sound — open `index.html` directly to use it offline.
 
+## More projects by wakuwakumiwaku
+
+- **[ptouch-rs-notstupid](https://github.com/wakuwakumiwaku/ptouch-rs-notstupid)** — Brother P-Touch label printer driver, GUI designer, and CLI for Linux (PT-D600 tested, batch printing, native QR codes, zero-waste chaining).
+- **[vbk-vitalsourcebookshelf-converter](https://github.com/wakuwakumiwaku/vbk-vitalsourcebookshelf-converter)** — ClinicalKey / VitalSource Bookshelf reader to offline EPUB & PDF workflow.
+- **[medgemma-ecg](https://github.com/wakuwakumiwaku/medgemma-ecg)** — ECG image fine-tuning and evaluation pipeline for MedGemma 1.5.
+- **[openstata](https://github.com/wakuwakumiwaku/openstata)** — Stata-inspired Python tools for clinical statistics and `.dta` workflows.
+
 ## Verification
 
 With Node.js 22 or later, run `npm ci`, `npx playwright install chromium --only-shell`, then `npm test`. The browser tests check entry, exit, the tab fallback, and the actual pixels of the blackout.
